@@ -1,70 +1,119 @@
-# Getting Started with Create React App
+# 🍴 Fastor React.js Assignment
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Progressive Web Application (PWA) built using **React.js** and **CSS** for the **Fastor Frontend Developer Final Round**.
 
-## Available Scripts
+The app simulates a mobile-based authentication flow, displays a list of nearby restaurants, and allows users to superimpose the Fastor logo on restaurant images — complete with a share functionality using the **Web Share API**.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🚀 Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 🔐 Authentication Flow
+- **Login screen**: Enter your mobile number (dummy login)
+- **OTP verification screen**: Enter hardcoded OTP `123456`
+- Stores authentication status in `localStorage`
+- Redirects user to the restaurant list upon success
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 🍽️ Restaurant Listing
+- Displays a list of nearby restaurants (mock data)
+- Each restaurant card shows:
+  - Name  
+  - Rating  
+  - Address  
+  - Restaurant image  
+- Clicking a restaurant navigates to its detailed view
 
-### `npm test`
+### 🖼️ Image Superimposing (Canvas)
+- On the detail page, the selected restaurant’s image is drawn on an HTML `<canvas>`
+- The **Fastor logo** is superimposed in the center of the image
+- Uses the **HTML Canvas API**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 📤 Web Share API
+- User can share the generated image directly via supported apps (on mobile or desktop)
+- Converts canvas to a PNG and shares as a file
 
-### `npm run build`
+### 🧭 Global Header
+- Displays the app name and a **Logout** button  
+- Present on all pages except login and OTP  
+- Clicking “Logout” clears the session and redirects to login
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🛠️ Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Category           | Technology                                  |
+|--------------------|---------------------------------------------|
+| Framework          | React.js (CRA)                              |
+| Routing            | react-router-dom                            |
+| State Management   | useState, useEffect                         |
+| Styling            | CSS                                         |
+| Image Manipulation | HTML Canvas API                             |
+| Sharing            | Web Share API                               |
+| Mock API           | Local JavaScript array (simulated REST API) |
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📁 Folder Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+fastor-reactjs-assignment/
+│
+├── src/
+│ ├── api/
+│ │ ├── mockData.js # Mock restaurant data
+│ │ └── apiService.js # Simulated data fetching
+│ │
+│ ├── components/
+│ │ ├── Header.jsx
+│ │ └── RestaurantCard.jsx
+│ │
+│ ├── pages/
+│ │ ├── Login.jsx
+│ │ ├── Otp.jsx
+│ │ ├── RestaurantList.jsx
+│ │ └── RestaurantDetail.jsx
+│ │
+│ ├── styles/
+│ │ ├── Header.css
+│ │ ├── Login.css
+│ │ ├── Otp.css
+│ │ ├── RestaurantList.css
+│ │ └── RestaurantDetail.css
+│ │
+│ ├── App.js
+│ ├── index.js
+│ └── index.css
+│
+└── package.json
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## ⚙️ Setup Instructions
 
-## Learn More
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/RohitRaparthi/fastor-reactjs-assignment.git
+cd fastor-react-assignment
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 2️⃣ Install Dependencies
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+Copy code
+npm install
+```
+### 3️⃣ Run the App
+```bash
+Copy code
+npm start
+```
+It will start the development server on http://localhost:3000
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 👨‍💻 Author
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Rohit Raparthi**  
+📧 [rohit.raparthi2003@gmail.com](mailto:rohit.raparthi2003@gmail.com)  
+💼 [LinkedIn](https://www.linkedin.com/in/rohit-raparthi/) / [GitHub](https://github.com/RohitRaparthi/)

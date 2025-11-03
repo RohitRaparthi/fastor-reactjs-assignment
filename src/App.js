@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Header from "./pages/Header";
+import Login from "./pages/Login";
+import Otp from "./pages/Otp";
+import RestaurantList from "./pages/RestaurantList";
+import RestaurantDetail from "./pages/RestaurantDetail";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/otp" element={<Otp />} />
+        <Route path="/list" element={<RestaurantList />} />
+        <Route path="/detail/:id" element={<RestaurantDetail />} />
+      </Routes>
+    </>
   );
 }
 

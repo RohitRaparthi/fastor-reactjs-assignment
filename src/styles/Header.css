@@ -1,0 +1,57 @@
+/* Reset body padding/margins to avoid overflow */
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Header Styling */
+.app-header {
+  width: 100vw; /* ensure exact viewport width */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-sizing: border-box; /* prevent extra width from padding */
+  overflow-x: hidden;
+}
+
+/* Title */
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0; /* removes default h1 spacing */
+}
+
+.app-title:hover {
+  color: #facc15;
+}
+
+/* Logout button */
+.logout-btn {
+  background: #ef4444;
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+/* Optional: keep horizontal scrollbars hidden */
+* {
+  box-sizing: inherit;
+}
